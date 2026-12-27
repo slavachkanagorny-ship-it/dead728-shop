@@ -6,10 +6,14 @@ PRODUCTS_URL = "https://playerok.com/profile/dead728/products"
 REVIEWS_URL = "https://playerok.com/profile/dead728/reviews"
 OUTPUT_FILE = "products.json"
 
+def clean_int(text):
+    digits = re.sub(r"\D+", "", text or "")
+    return int(digits) if digits else 0
+
 def main():
     products = []
     seen = set()
-    rating_info = {"rating": "5.0", "reviews_count": 0}
+    rating_info = {"rating": "4.9", "reviews_count": 0}
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -19,44 +23,51 @@ def main():
         )
         page = context.new_page()
 
+        # 1. Сбор товаров
         try:
             page.goto(PRODUCTS_URL, wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_timeout(5000)
+            page.wait_for_timeout(4000)
 
-            print("PAGE TITLE:", page.title())
-            print("PAGE URL:", page.url)
-
-            for _ in range(5):
-                page.mouse.wheel(0, 2000)
+            for _ in range(6):
+                page.mouse.wheel(0, 2500)
                 page.wait_for_timeout(700)
 
-            print("ALL LINKS:", page.locator("a").count())
             cards = page.locator("a[href*='/products/']")
             count = cards.count()
             print("PRODUCT LINKS:", count)
 
+            # Выведем текст первой карточки для диагностики на всякий случай
+            if count > 0:
+                print("SAMPLE CARD TEXT:", repr((cards.first.inner_text() or "").strip()))
+
             for i in range(count):
                 card = cards.nth(i)
                 href = card.get_attribute("href") or ""
-                if not href or href in seen:
+                if not href or href in seen or "/profile/" in href:
                     continue
                 seen.add(href)
 
                 full_url = href if href.startswith("http") else f"https://playerok.com{href}"
                 text = (card.inner_text() or "").strip()
 
-                price_match = re.search(r"(\d[\d\s]*)\s*₽", text)
-                price = int(price_match.group(1).replace(" ", "")) if price_match else 0
+                # Ищем цену (с ₽, руб, или просто число в начале/строке)
+                price_match = re.search(r"(\d[\d\s\u00a0]*)\s*(?:₽|руб|р\.)", text, re.IGNORECASE)
+                price = clean_int(price_match.group(1)) if price_match else 0
 
-                lines = [ln.strip() for ln in text.splitlines() if ln.strip() and "₽" not in ln]
+                lines = [
+                    ln.strip() for ln in text.splitlines()
+                    if ln.strip() and "₽" not in ln and not re.fullmatch(r"[\d\s\u00a0]+", ln.strip())
+                ]
                 title = max(lines, key=len) if lines else "Товар dead728 shop"
 
                 img = card.locator("img").first
-                image_url = img.get_attribute("src") if img.count() > 0 else ""
+                image_url = ""
+                if img.count() > 0:
+                    image_url = img.get_attribute("src") or img.get_attribute("data-src") or ""
 
-                if title and price > 0:
+                if title and len(title) > 2:
                     products.append({
-                        "id": i + 1,
+                        "id": len(products) + 1,
                         "title": title,
                         "price": price,
                         "image": image_url,
@@ -67,16 +78,19 @@ def main():
         except Exception as e:
             print("Ошибка сбора товаров:", e)
 
+        # 2. Сбор рейтинга и количества отзывов
         try:
             page.goto(REVIEWS_URL, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_timeout(3000)
             body_text = page.inner_text("body")
+
             r_match = re.search(r"\b([1-5]\.\d)\b", body_text)
             if r_match:
                 rating_info["rating"] = r_match.group(1)
-            c_match = re.search(r"(\d[\d\s]*)\s*(?:отзыв|оценок|оценки|review)", body_text, re.IGNORECASE)
+
+            c_match = re.search(r"(\d[\d \t\u00a0]*)\s*(?:отзыв|оценок|оценки|review)", body_text, re.IGNORECASE)
             if c_match:
-                rating_info["reviews_count"] = int(c_match.group(1).replace(" ", ""))
+                rating_info["reviews_count"] = clean_int(c_match.group(1))
         except Exception as e:
             print("Ошибка сбора отзывов:", e)
 
