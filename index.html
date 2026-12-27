@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dead728 shop — Каталог товаров | Playerok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090912;
+      --bg-card: #13131f;
+      --bg-card-hover: #1a1a2b;
+      --border: #26263d;
+      --accent: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.35);
+      --gold: #facc15;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, #1e1238 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px var(--accent-glow);
+      font-size: 18px;
+    }
+    .logo-stars {
+      font-size: 11px;
+      color: var(--gold);
+      display: block;
+      margin-top: -2px;
+      letter-spacing: 1px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f0f1a;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+    /* Контейнер */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Промо-баннер бонусов */
+    .promo-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(19, 19, 31, 0.95));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .promo-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .promo-sub { color: var(--text-muted); font-size: 14px; }
+    .promo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-outline {
+      background: #1a1a2b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: #fff; }
+
+    /* Лента категорий как в Playerok */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .sort-select {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Раскрывающийся каталог */
+    .all-sections {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .all-sections.open { display: grid; }
+    .sec-col h4 { color: #c084fc; font-size: 13px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sec-col a { display: block; color: var(--text-muted); font-size: 13px; padding: 3px 0; cursor: pointer; }
+    .sec-col a:hover { color: #fff; }
+
+    /* Сетка товаров */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.22s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(139, 92, 246, 0.18);
+    }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #1b1133, #0e0e1a);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-placeholder {
+      text-align: center;
+      padding: 16px;
+      font-weight: 800;
+      font-size: 18px;
+      color: #c4b5fd;
+    }
+    .badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 9, 18, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.6);
+      color: #e9d5ff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .badge-bonus {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #090912;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .card-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e5e7eb;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .seller-mini { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #d8b4fe; }
+    .rating-pill { color: var(--gold); font-weight: 700; }
+
+    /* Пустой результат */
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Бонусы / Как купить */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .info-card h3 { font-size: 16px; margin-bottom: 6px; color: #e9d5ff; }
+    .info-card p { font-size: 13px; color: var(--text-muted); }
+
+    /* Модальное окно */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+    .modal-body { padding: 20px; }
+    .modal-close {
+      float: right;
+      background: #232338;
+      color: #fff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">⚡</span>
+        <span>
+          dead728 shop
+          <span class="logo-stars">⭐⭐⭐⭐⭐ 5.0</span>
+        </span>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Поиск товаров, игр, гайдов, оптимизации..." />
+      </div>
+
+      <a href="https://playerok.com/profile/dead728/products" target="_blank" rel="noopener" class="btn-primary">
+        🛒 Профиль Playerok
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Акция 3+1 и Бонусы -->
+    <section class="promo-banner">
+      <div>
+        <div class="promo-title">🎁 Акция 3+1 и +999 бонусов в каждом заказе</div>
+        <div class="promo-sub">Купи любые 3 товара в dead728 shop на Playerok и забери 4-й абсолютно бесплатно! Автовыдача 24/7.</div>
+      </div>
+      <div class="promo-actions">
+        <button class="btn-outline" id="copyPromoBtn">📋 Скопировать текст для 4-го товара</button>
+        <a href="https://playerok.com/profile/dead728/products" target="_blank" rel="noopener" class="btn-primary">Открыть все товары</a>
+      </div>
+    </section>
+
+    <!-- Категории и сортировка -->
+    <div class="controls-bar">
+      <div class="cats" id="catButtons">
+        <button class="cat-btn active" data-cat="Все">Все</button>
+        <button class="cat-btn" data-cat="Игры">Игры</button>
+        <button class="cat-btn" data-cat="Гайды">Гайды</button>
+        <button class="cat-btn" data-cat="Приложения">Приложения</button>
+        <button class="cat-btn" data-cat="Промокоды">Промокоды</button>
+        <button class="cat-btn" id="toggleSectionsBtn">Все разделы ▾</button>
+      </div>
+
+      <select class="sort-select" id="sortSelect">
+        <option value="default">По умолчанию</option>
+        <option value="asc">Сначала дешевле</option>
+        <option value="desc">Сначала дороже</option>
+      </select>
+    </div>
+
+    <!-- Выпадающая директория разделов -->
+    <div class="all-sections" id="allSections">
+      <div class="sec-col">
+        <h4>🎮 Игры</h4>
+        <a onclick="quickFilter('Roblox')">Roblox / Blox Fruits</a>
+        <a onclick="quickFilter('CS2')">Counter-Strike 2 (CS2)</a>
+        <a onclick="quickFilter('GTA')">GTA 5 / RP</a>
+        <a onclick="quickFilter('Minecraft')">Minecraft</a>
+      </div>
+      <div class="sec-col">
+        <h4>🚀 Оптимизация и FPS</h4>
+        <a onclick="quickFilter('Оптимизация')">Полная оптимизация ПК</a>
+        <a onclick="quickFilter('FPS')">Буст FPS во всех играх</a>
+        <a onclick="quickFilter('Input Lag')">Снижение задержки</a>
+      </div>
+      <div class="sec-col">
+        <h4>🎁 Бонусы и акции</h4>
+        <a onclick="quickFilter('бонус')">Паки +999 бонусов</a>
+        <a onclick="quickFilter('Пак')">Готовые паки</a>
+        <a href="https://playerok.com/profile/dead728/products" target="_blank" rel="noopener">Перейти в Playerok →</a>
+      </div>
+    </div>
+
+    <!-- Сетка товаров -->
+    <section class="grid" id="productGrid"></section>
+
+    <!-- Как купить -->
+    <section class="info-grid">
+      <div class="info-card">
+        <h3>1. Выбирай товар</h3>
+        <p>Найди нужный гайд, оптимизацию или пак через поиск и нажми «Купить на Playerok».</p>
+      </div>
+      <div class="info-card">
+        <h3>2. Мгновенная автовыдача 24/7</h3>
+        <p>Сразу после оплаты материал приходит в блок «Данные товара» — ждать не нужно.</p>
+      </div>
+      <div class="info-card">
+        <h3>3. Получай бонусы ⭐⭐⭐⭐⭐</h3>
+        <p>В большинстве лотов есть +999 бонусов, а за 3 покупки — 4-й товар в подарок!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    💜 <strong>dead728 shop</strong> | ⭐⭐⭐⭐⭐ 5.0/5.0 — <a href="https://playerok.com/profile/dead728/products" target="_blank" rel="noopener" style="color:#c084fc;text-decoration:underline;">Официальный профиль на Playerok</a>
+  </footer>
+
+  <!-- Модальное окно товара -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <div class="card-img-wrap" id="modalImgWrap"></div>
+      <div class="modal-body">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="card-price" id="modalPrice" style="margin-bottom:8px;"></div>
+        <h2 id="modalTitle" style="font-size:18px;margin-bottom:10px;"></h2>
+        <p id="modalDesc" style="color:var(--text-muted);font-size:14px;margin-bottom:18px;"></p>
+        <a id="modalLink" href="#" target="_blank" rel="noopener" class="btn-primary" style="width:100%;justify-content:center;">
+          🛒 Перейти к покупке на Playerok
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Запасные товары, пока products.json пустой
+    const fallbackProducts = [
+      {
+        id: 1,
+        title: "🚀⭐️ ПОЛНАЯ ОПТИМИЗАЦИЯ ПК | ВО ВСЕХ ИГРАХ + 999🎁 АВТОВЫДАЧА ✅",
+        price: 99,
+        category: "Гайды",
+        badge: "АВТОВЫДАЧА 24/7",
+        bonus: "+999 БОНУСОВ",
+        image: "",
+        desc: "Подробный пошаговый гайд по глубокой настройке Windows 10/11, видеокарты, процессора и снижению Input Lag. Подходит для CS2, Roblox, Fortnite, Dota 2, Rust, GTA 5 и других игр.",
+        link: "https://playerok.com/profile/dead728/products"
+      },
+      {
+        id: 2,
+        title: "⭐️💫 [Полная Оптимизация ПК] БУСТ ФПС 30 ➔ 500+ FPS + 🎁 ПАК",
+        price: 129,
+        category: "Гайды",
+        badge: "ХИТ ПРОДАЖ",
+        bonus: "+999 БОНУСОВ",
+        image: "",
+        desc: "Максимальный буст FPS, очистка системы от мусора, настройка электропитания и огромный пак полезных твиков в комплекте.",
+        link: "https://playerok.com/profile/dead728/products"
+      },
+      {
+        id: 3,
+        title: "🎮 ГАЙДЫ И СОВЕТЫ ДЛЯ ИГР (Roblox / CS2 / GTA 5 / Minecraft)",
+        price: 79,
+        category: "Игры",
+        badge: "АВТОВЫДАЧА 24/7",
+        bonus: "+99 БОНУСОВ",
+        image: "",
+        desc: "Практические инструкции, настройки и полезные советы для комфортной игры без лагов и фризов.",
+        link: "https://playerok.com/profile/dead728/products"
+      },
+      {
+        id: 4,
+        title: "🎁 АКТУАЛЬНЫЕ ПРОМОКОДЫ И БОНУСНЫЕ ПОДБОРКИ | dead728 shop",
+        price: 49,
+        category: "Промокоды",
+        badge: "АВТОВЫДАЧА 24/7",
+        bonus: "АКЦИЯ 3+1",
+        image: "",
+        desc: "Свежие подборки и бонусные материалы с моментальной доставкой сразу после оплаты.",
+        link: "https://playerok.com/profile/dead728/products"
+      }
+    ];
+
+    let allProducts = [...fallbackProducts];
+    let currentCat = "Все";
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+
+    function renderProducts() {
+      const q = searchInput.value.trim().toLowerCase();
+      let list = allProducts.filter(p => {
+        const matchCat = currentCat === "Все" || (p.category || "Все") === currentCat;
+        const matchSearch = !q || (p.title || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (sortSelect.value === "asc") list.sort((a, b) => a.price - b.price);
+      if (sortSelect.value === "desc") list.sort((a, b) => b.price - a.price);
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty">По запросу ничего не найдено. Попробуй другое слово или выбери категорию «Все».</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const imgHtml = p.image
+          ? `<img src="${p.image}" alt="${p.title}" loading="lazy">`
+          : `<div class="card-placeholder">💜 dead728 shop<br><span style="font-size:12px;color:#9ca3af;">${p.category || "Товар"}</span></div>`;
+        return `
+          <article class="card" onclick='openModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>
+            <div class="card-img-wrap">
+              ${imgHtml}
+              <span class="badge-top">${p.badge || "АВТОВЫДАЧА 24/7"}</span>
+              ${p.bonus ? `<span class="badge-bonus">${p.bonus}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-price">${p.price} ₽</div>
+              <div class="card-title">${p.title}</div>
+              <div class="card-footer">
+                <span class="seller-mini">⚡ dead728 shop</span>
+                <span class="rating-pill">⭐ 5.0</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(p) {
+      document.getElementById("modalPrice").textContent = `${p.price} ₽`;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalDesc").textContent = p.desc || "Цифровой товар dead728 shop с моментальной выдачей 24/7 на площадке Playerok.";
+      document.getElementById("modalLink").href = p.link || "https://playerok.com/profile/dead728/products";
+      document.getElementById("modalImgWrap").innerHTML = p.image
+        ? `<img src="${p.image}" alt="${p.title}">`
+        : `<div class="card-placeholder">💜 dead728 shop</div>`;
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    document.getElementById("modalClose").onclick = () => document.getElementById("modalBg").classList.remove("open");
+    document.getElementById("modalBg").onclick = (e) => {
+      if (e.target.id === "modalBg") e.target.classList.remove("open");
+    };
+
+    document.querySelectorAll(".cat-btn[data-cat]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".cat-btn[data-cat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderProducts();
+      };
+    });
+
+    document.getElementById("toggleSectionsBtn").onclick = () => {
+      document.getElementById("allSections").classList.toggle("open");
+    };
+
+    function quickFilter(word) {
+      searchInput.value = word;
+      currentCat = "Все";
+      renderProducts();
+      document.getElementById("allSections").classList.remove("open");
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+    sortSelect.addEventListener("change", renderProducts);
+
+    document.getElementById("copyPromoBtn").onclick = () => {
+      const text = "Привет! Я купил 3 товара в dead728 shop по акции 3+1, хочу забрать 4-й в подарок!";
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyPromoBtn");
+        const old = btn.textContent;
+        btn.textContent = "✅ Скопировано!";
+        setTimeout(() => btn.textContent = old, 2000);
+      });
+    };
+
+    // Автозагрузка товаров из products.json
+    async function loadProducts() {
+      try {
+        const res = await fetch("products.json?v=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            allProducts = data;
+          }
+        }
+      } catch (e) {
+        console.warn("Используется локальная витрина:", e);
+      }
+      renderProducts();
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
